@@ -58,6 +58,10 @@ export function Offer() {
                   </span>
                 </p>
 
+                <p className="mb-4 text-sm leading-relaxed text-ink-2">
+                  Confira o total, as formas de pagamento, a duração do acesso e a existência de renovação antes de pagar.
+                  {' '}<a className="underline" href="/ms-privacy.html#terms">Consulte as condições e o direito de arrependimento.</a>
+                </p>
                 <CtaButton
                   event="click_final_cta"
                   origin="offer_card"

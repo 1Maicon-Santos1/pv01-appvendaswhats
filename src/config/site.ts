@@ -26,7 +26,7 @@ export const BRAND = {
   /** Nome do metodo proprietario (mecanismo da oferta). */
   method: "Método Conversa que Anda",
   /** Contato exibido no rodape. Substitua pelo canal real de suporte. */
-  supportEmail: "", // TODO: informar o e-mail real de suporte
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "",
 } as const;
 
 export const OFFER = {
@@ -42,8 +42,15 @@ export const OFFER = {
  * Destino de TODOS os CTAs primarios.
  * Enquanto o checkout real nao existir, o valor cai para a ancora da oferta.
  */
-export const CHECKOUT_URL: string =
-  process.env.NEXT_PUBLIC_CHECKOUT_URL?.trim() || "#oferta";
+function safeCheckout(url?:string) {
+  try {
+    if (!url) return "#oferta";
+    const u = new URL(url);
+    if (u.protocol !== "https:" || u.username || u.password) return "#oferta";
+    return u.href;
+  } catch { return "#oferta"; }
+}
+export const CHECKOUT_URL: string = safeCheckout(process.env.NEXT_PUBLIC_CHECKOUT_URL?.trim());
 
 /** true quando o checkout real ja foi configurado. */
 export const HAS_CHECKOUT: boolean = CHECKOUT_URL !== "#oferta";

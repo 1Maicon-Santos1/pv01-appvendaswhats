@@ -39,6 +39,12 @@ export function Footer({ logoSrc }: { logoSrc: string | null }) {
               ))}
             </ul>
 
+            <ul className="mt-4 flex flex-col gap-2 text-sm">
+              <li><a href="/ms-privacy.html#privacy">Política de Privacidade</a></li>
+              <li><a href="/ms-privacy.html#terms">Termos e reembolso</a></li>
+              <li><a href="/ms-privacy.html#cookies">Cookies</a></li>
+              <li><a href="/ms-privacy.html#rights">Meus dados</a></li>
+            </ul>
             {BRAND.supportEmail && (
               <p className="mt-5 text-[0.9rem] text-ink-3">
                 Suporte:{" "}
