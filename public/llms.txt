@@ -1,0 +1,7 @@
+# Treino prático de vendas pelo WhatsApp
+
+> Aplicativo para pequenos negócios com aulas, exercícios e atividades de acompanhamento de conversas de venda.
+
+## Site oficial
+
+- [Treino prático de vendas pelo WhatsApp](/)

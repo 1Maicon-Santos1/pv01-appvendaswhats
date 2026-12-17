@@ -42,3 +42,17 @@ next-env.d.ts
 
 # env example is tracked
 !.env.example
+
+# Local credentials and database copies
+.env
+.env.*
+!.env.example
+!.env.sample
+.vercel/
+*.p12
+*.pfx
+*.key
+*.sqlite*
+*.local.db
+*.sql.gz
+*.dump
